@@ -22,7 +22,14 @@ plugins {
 
 android {
     namespace = "com.example.cybershield"
-    compileSdk = 37
+    // Compose 1.13+ (BOM 2026.12.00) requires compileSdk >= 37.1. targetSdk stays
+    // at 37: the minor level only exposes the newer APIs at compile time.
+    compileSdk {
+        version =
+            release(37) {
+                minorApiLevel = 1
+            }
+    }
 
     defaultConfig {
         applicationId = "com.example.cybershield"
