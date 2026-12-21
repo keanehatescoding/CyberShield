@@ -50,6 +50,9 @@ hilt-compiler           = { module = "com.google.dagger:hilt-android-compiler", 
 hilt-navigation-compose = { module = "androidx.hilt:hilt-navigation-compose",            version.ref = "hilt-ext" }
 hilt-work               = { module = "androidx.hilt:hilt-work",                          version.ref = "hilt-ext" }
 hilt-work-compiler      = { module = "androidx.hilt:hilt-compiler",                       version.ref = "hilt-ext" }
+# Not used directly: put on the KSP classpath so Hilt can read metadata from the
+# current Kotlin compiler. Tracks the "kotlin" version on purpose.
+kotlin-metadata-jvm     = { module = "org.jetbrains.kotlin:kotlin-metadata-jvm",          version.ref = "kotlin" }
 # Firebase
 firebase-bom            = { module = "com.google.firebase:firebase-bom",                  version.ref = "firebase-bom" }
 firebase-auth           = { module = "com.google.firebase:firebase-auth" }

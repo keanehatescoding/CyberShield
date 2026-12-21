@@ -257,6 +257,10 @@ dependencies {
     implementation(libs.hilt.android)
     implementation(libs.hilt.navigation.compose)
     implementation(libs.hilt.work)
+    // Hilt bundles a kotlin-metadata-jvm that can lag behind the Kotlin
+    // compiler (Hilt 2.61 reads at most 2.4.x metadata). Pinning it to our
+    // Kotlin version keeps Kotlin bumps from breaking hiltJavaCompile.
+    ksp(libs.kotlin.metadata.jvm)
     ksp(libs.hilt.compiler)
     ksp(libs.hilt.work.compiler)
 
@@ -307,6 +311,7 @@ dependencies {
     androidTestImplementation(libs.androidx.test.runner)
     androidTestImplementation(libs.androidx.test.ext.junit)
     androidTestImplementation(libs.androidx.test.rules)
+    kspAndroidTest(libs.kotlin.metadata.jvm)
     kspAndroidTest(libs.hilt.compiler)
     debugImplementation(libs.firebase.appcheck.debug)
     implementation(libs.firebase.appcheck.playintegrity)
